@@ -68,7 +68,7 @@ async function mockApi(page: Page, patches: any[]) {
 }
 
 test.describe("personalizacao-resultados (v2)", () => {
-  test("aba Posição Microgeo com Análise IA; ocultar Compatibilidade envia o PATCH", async ({
+  test("aba Posicionamento Microgeo com Análise IA; ocultar Compatibilidade envia o PATCH", async ({
     page,
   }) => {
     const patches: any[] = [];
@@ -77,7 +77,7 @@ test.describe("personalizacao-resultados (v2)", () => {
 
     // Só as abas que a API devolve.
     await expect(page.getByRole("tab")).toHaveCount(2);
-    await page.getByRole("tab", { name: "Posição Microgeo" }).click();
+    await page.getByRole("tab", { name: "Posicionamento Microgeo" }).click();
     const pane = page.locator(".tab-pane.active");
     await expect(pane.getByText("Análise IA")).toBeVisible();
     await expect(pane.getByText("Avisos de aplicação")).toBeVisible();

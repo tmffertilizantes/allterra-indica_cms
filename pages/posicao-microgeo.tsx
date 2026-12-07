@@ -138,7 +138,7 @@ const Page: NextPage = () => {
     return (
       <LayoutDefault>
         <div className="container-fluid p-4">
-          <h1 className="mb-4">Posição Microgeo</h1>
+          <h1 className="mb-4">Posicionamento Microgeo</h1>
           <div className="alert alert-secondary">Funcionalidade indisponível.</div>
         </div>
       </LayoutDefault>
@@ -166,11 +166,11 @@ const Page: NextPage = () => {
             { label: "Produto", key: "productName" },
           ]}
           tableConfig={{ columnsFn: colunas }}
-          pageConfig={{ pageTitle: "Posição Microgeo" }}
+          pageConfig={{ pageTitle: "Posicionamento Microgeo" }}
         />
       )}
       <ModalExibirPost
-        title="Posição Microgeo"
+        title="Posicionamento Microgeo"
         show={showModalExibir}
         onClose={() => setShowModalExibir(false)}
         size="lg"
@@ -247,11 +247,11 @@ const Page: NextPage = () => {
                 srcDoc={currentPost.pdf}
                 style={{ width: "100%", height: "60vh", border: "none" }}
                 sandbox=""
-                title="Posição Microgeo PDF"
+                title="Posicionamento Microgeo PDF"
               />
             ) : (
               <div className="alert alert-secondary">
-                O consultor ainda não gerou o PDF desta Posição Microgeo no aplicativo.
+                O consultor ainda não gerou o PDF deste Posicionamento Microgeo no aplicativo.
               </div>
             )}
           </div>

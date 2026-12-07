@@ -2,7 +2,12 @@
 import { expect, test } from "@playwright/test";
 import axios from "axios";
 import { __setClientConfigForTests } from "../../lib/clientConfig";
-import { fetchAllAnalyses, getAnalysis, setAnalysisActive } from "../../lib/analyses";
+import {
+  doseLimitLabel,
+  fetchAllAnalyses,
+  getAnalysis,
+  setAnalysisActive,
+} from "../../lib/analyses";
 
 const V1 = "https://v1.test/api/v1";
 const V2 = "https://v2.test/api/v2";
@@ -25,7 +30,13 @@ test.beforeEach(() => {
       data: config.data ? JSON.parse(config.data) : undefined,
     };
     calls.push(call);
-    return { data: respond(call), status: 200, statusText: "OK", headers: {}, config };
+    return {
+      data: respond(call),
+      status: 200,
+      statusText: "OK",
+      headers: {},
+      config,
+    };
   };
 });
 
@@ -48,23 +59,61 @@ test("v2: lista paginada, laudo carregado por id e status só com active", async
       ? { analysis: { id: 7, pdf: "<html/>" } }
       : { items: [{ id: 7 }], total: 1 };
   expect(await fetchAllAnalyses()).toEqual([{ id: 7 }]);
-  expect(calls[0]).toMatchObject({ url: `${V2}/analysis`, params: { skip: 0, take: 100 } });
+  expect(calls[0]).toMatchObject({
+    url: `${V2}/analysis`,
+    params: { skip: 0, take: 100 },
+  });
   expect(await getAnalysis(7, { id: 7, producer: { name: "P" } })).toEqual({
     id: 7,
     producer: { name: "P" },
     pdf: "<html/>",
   });
   await setAnalysisActive(7, false);
-  expect(calls[2]).toMatchObject({ method: "patch", url: `${V2}/analysis/7`, data: { active: false } });
+  expect(calls[2]).toMatchObject({
+    method: "patch",
+    url: `${V2}/analysis/7`,
+    data: { active: false },
+  });
 });
 
 test("v1: rota legada com includes; laudo já está na lista; status como o postType", async () => {
   respond = () => ({ analysiss: [{ id: 1, pdf: "<p/>" }] });
   expect(await fetchAllAnalyses()).toEqual([{ id: 1, pdf: "<p/>" }]);
-  expect(calls[0].url).toBe(`${V1}/analysis?includes=consultant,producer,culture,investment,product`);
+  expect(calls[0].url).toBe(
+    `${V1}/analysis?includes=consultant,producer,culture,investment,product`,
+  );
   const item = { id: 1, pdf: "<p/>" };
   expect(await getAnalysis(1, item)).toBe(item);
   expect(calls).toHaveLength(1);
   await setAnalysisActive(1, true);
-  expect(calls[1]).toMatchObject({ url: `${V1}/analysis/1`, data: { id: 1, active: true } });
+  expect(calls[1]).toMatchObject({
+    url: `${V1}/analysis/1`,
+    data: { id: 1, active: true },
+  });
+});
+
+test("doseLimitLabel (spec 024): limite que definiu a dose, em pt-BR", () => {
+  const N = "NUTRIÇÃO DE PLANTAS";
+  expect(
+    doseLimitLabel(
+      { doseLimit: { reason: "boron", limitKg: 3 }, boronLimited: true },
+      N,
+    ),
+  ).toBe("Boro (3,0 kg/ha)");
+  expect(
+    doseLimitLabel({ doseLimit: { reason: "boron", limitKg: 2.5 } }, N),
+  ).toBe("Boro (2,5 kg/ha)");
+  expect(
+    doseLimitLabel({ doseLimit: { reason: "lineDose", limitKg: 100 } }, N),
+  ).toBe("Na linha (100 kg/ha)");
+  expect(
+    doseLimitLabel({ doseLimit: { reason: "lineDose", limitKg: 87.5 } }, N),
+  ).toBe("Na linha (87,5 kg/ha)");
+  expect(doseLimitLabel({ boronLimited: true }, N)).toBe("Boro (3,5 kg/ha)");
+  expect(doseLimitLabel({}, N)).toBe("Não");
+  expect(doseLimitLabel(null, N)).toBe("Não");
+  expect(doseLimitLabel({ boronLimited: true }, "FERTILIDADE DO SOLO")).toBe(
+    "",
+  );
+  expect(doseLimitLabel({}, undefined)).toBe("");
 });

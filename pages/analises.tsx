@@ -1,6 +1,11 @@
 import { apiUrl } from "../lib/api";
 import { fetchAllProducers } from "../lib/producers";
-import { fetchAllAnalyses, getAnalysis, setAnalysisActive } from "../lib/analyses";
+import {
+  doseLimitLabel,
+  fetchAllAnalyses,
+  getAnalysis,
+  setAnalysisActive,
+} from "../lib/analyses";
 import { DateColumnFilter, NoFilter, PostType } from "@components";
 import { NextPage } from "next";
 import { useGlobal } from "@context/global";
@@ -633,12 +638,11 @@ const Page: NextPage = () => {
 
                   "Valor Calculo": parseFloat(valor_calculo).toFixed(2) ?? "",
 
-                  // Spec 008: só faz sentido para nutrição (Fertilidade do Solo fica vazia)
-                  "Boro limitado (3,5 kg)": analise.tipo_aplicacao?.includes("PLANTAS")
-                    ? analise.report?.boronLimited === true
-                      ? "Sim"
-                      : "Não"
-                    : "",
+                  // Specs 008/024: limite que definiu a dose (Fertilidade do Solo fica vazia)
+                  "Dose limitada": doseLimitLabel(
+                    analise.report,
+                    analise.tipo_aplicacao,
+                  ),
                 };
               });
 

@@ -54,7 +54,7 @@ export default function NavBar() {
           {microgeoEnabled && (
             <li className="nav-item">
               <a className="nav-link" href="/posicao-microgeo">
-                <i className="nav-icon fe fe-target me-2"></i>Posição Microgeo
+                <i className="nav-icon fe fe-target me-2"></i>Posicionamento Microgeo
               </a>
             </li>
           )}
@@ -239,6 +239,12 @@ export default function NavBar() {
                 <li className="nav-item">
                   <Link href="/personalizacao-resultados">
                     <a className="nav-link">Personalização de Resultados</a>
+                  </Link>
+                </li>
+
+                <li className="nav-item">
+                  <Link href="/limites-boro">
+                    <a className="nav-link">Limites de Boro</a>
                   </Link>
                 </li>
 

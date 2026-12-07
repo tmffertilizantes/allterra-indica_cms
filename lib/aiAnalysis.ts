@@ -21,7 +21,7 @@ export const ANALYSIS_TYPE_LABELS: Record<AnalysisType, string> = {
   tmfVsCompetitor: "Investimento TMF x Concorrente",
   productionCost: "Custo de Produção",
   bemSizing: "Dimensionamento de Bio Estação (BEM)",
-  microgeoPosition: "Posição Microgeo",
+  microgeoPosition: "Posicionamento Microgeo",
 };
 
 /** Provedores aceitos pela v2 (`src/ai-analysis/analysis-types.ts`); o token é de um provedor. */
